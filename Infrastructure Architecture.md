@@ -3,7 +3,7 @@ EOS's block producers.
 
 ## Clouds
 
-Active EOS will run node producers across multiple clouds. This
+Active EOS will run block producers across multiple clouds. This
 decentralizes the system with respect to cloud providers. Initially,
 we'll support two clouds, but the system's design will support
 expanding to new clouds.
@@ -14,7 +14,7 @@ public clouds:
 - Google Cloud Platform
 
 The servers will run out of cloud regions based out of Oregon,
-US. Within each region, we'll be running node producers in distinct
+US. Within each region, we'll be running block producers in distinct
 availability zones.
 
 The block producers will be configured to automatically failover
@@ -60,20 +60,20 @@ to scale our servers to cope with rising EOS network demands. Quick
 server upgrades with minimal downtime are supported by this system by
 harnessing the failover mechanisms.
 
-Each of our chosen cloud providers provide instance types that should
-enable many years of scalibility:
+Each of our chosen cloud providers provide server instance types that
+should enable many years of scalibility:
 
 ### AWS
 
-* CPUs: up to 128
-* Memory: up to 3,904 GiB
-* HD: up to 3,840 GB
+* CPUs per server: up to 128
+* Memory ser server: up to 3,904 GiB
+* HD per server: up to 3,840 GB
 
 ### Google Cloud
 
-* CPUs: up to 96
-* Memory: up to 624 GB
-* HD: up to 64TB
+* CPUs per server: up to 96
+* Memory per server: up to 624 GB
+* HD per server: up to 64TB
 
 ## Custom software
 
@@ -81,9 +81,9 @@ Some custom software will be necessary in order to build out this
 system. All of this software will be open-sourced and made available
 to the community.
 
-### EOS Helm Chart for Kubernetes
+### Block Producer Helm Chart for Kubernetes
 
-This will enable easy node producer deployment and lifecycle
+This will enable easy block producer deployment and lifecycle
 management on Kubernetes.
 
 ### EOS process monitor
