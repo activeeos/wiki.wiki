@@ -3,17 +3,14 @@ that will run Active EOS's block producers.
 
 ## Clouds
 
-We will run two block producers on each of three different public
-clouds:
+We will run two block producers on each of two different public
+clouds.
 - AWS
-- Azure
 - Google
 
-Using multiple clouds ensures decentralization, so problems are always
-confined to a single cloud. The block producers will be configured to
-automatically failover between themselves, even crossing cloud
-boundaries. If necessary, we could support additional clouds, further
-decentralizing the architecture.
+The block producers will be configured to automatically failover
+between themselves, crossing cloud boundaries. If necessary, we
+could support additional clouds.
 
 ## Components
 
@@ -23,9 +20,8 @@ out the infrastructure.
 ### Kubernetes
 
 We will host all of our software on Kubernetes clusters running on
-each cloud. This facilitates deployment and maintenance since we'll
-have an identical way of administrating and deploying node producers
-to all three clouds.
+each cloud. This facilitates deployment and maintenance since
+Kubernetes standardizes these tasks between clouds.
 
 ### etcd
 
@@ -35,8 +31,29 @@ producing nodes.
 ### IPsec VPNs
 
 Each datacenter will feature a high availability IPSec VPN connection
-(AWS Managed VPN, etc.)  to each of the other clouds using the native
+(AWS Managed VPN, etc.) to each of the other clouds using the native
 VPN solution for each cloud.
+
+## Servers
+
+We will initially provision servers depending on the early needs of
+the network. Afterward, we will continuously monitor the EOS network
+to scale our servers to cope with rising EOS network demands.
+
+Each of our chosen cloud providers provide instance types that should
+enable many years of scalibility:
+
+### AWS
+
+CPUs: up to 128
+Memory: up to 3,904 GiB
+HD: up to 3,840 GB
+
+### Google Cloud
+
+CPUs: up to 96
+Memory: up to 624 GB
+HD: up to 64TB
 
 ## Custom software
 
