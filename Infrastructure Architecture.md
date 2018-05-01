@@ -45,15 +45,15 @@ enable many years of scalibility:
 
 ### AWS
 
-CPUs: up to 128
-Memory: up to 3,904 GiB
-HD: up to 3,840 GB
+* CPUs: up to 128
+* Memory: up to 3,904 GiB
+* HD: up to 3,840 GB
 
 ### Google Cloud
 
-CPUs: up to 96
-Memory: up to 624 GB
-HD: up to 64TB
+* CPUs: up to 96
+* Memory: up to 624 GB
+* HD: up to 64TB
 
 ## Custom software
 
