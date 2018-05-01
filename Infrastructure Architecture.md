@@ -4,10 +4,12 @@ EOS's block producers.
 ## Clouds
 
 Active EOS will run node producers across multiple clouds. This
-decentralizes the system with respect to cloud providers.
+decentralizes the system with respect to cloud providers. Initially,
+we'll support two clouds, but the system's design will support
+expanding to new clouds.
 
-We will run two block producers on each of two different public
-clouds:
+Active EOS run two block producer nodes on each of two different
+public clouds:
 - Amazon Web Services
 - Google Cloud Platform
 
@@ -16,8 +18,9 @@ US. Within each region, we'll be running node producers in distinct
 availability zones.
 
 The block producers will be configured to automatically failover
-between themselves, crossing cloud boundaries. Eventually, we'll
-support additional clouds, decentralizing the system further.
+between themselves, crossing cloud boundaries. Thus, if one of our
+block producers fails, a standby block producer (perhaps in a
+different datacenter) will be activated to take its place.
 
 ## Components
 
@@ -35,10 +38,9 @@ since Kubernetes standardizes these tasks.
 
 ### Etcd
 
-Etcd is a consistent key/value database. We will be running a cluster
-of Etcd nodes that spans all of the cloud datacenters that we
-support. Etcd will be used to implement block producer
-cross-cloud failover.
+Etcd is a consistent key/value database. Etcd will be used to
+implement block producer cross-cloud failover. We will be running a
+cluster of Etcd nodes that spans all of our cloud datacenters.
 
 ### IPsec VPNs
 
