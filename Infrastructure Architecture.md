@@ -69,4 +69,4 @@ management on Kubernetes.
 ### EOS process monitor
 
 This is an application that will monitor the block producer process
-and enable fail-over with etcd.
+and enable failover with etcd.
