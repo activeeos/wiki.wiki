@@ -4,13 +4,13 @@ that will run Active EOS's block producers.
 ## Clouds
 
 We will run two block producers on each of two different public
-clouds.
-- AWS
-- Google
+clouds:
+- Amazon Web Services
+- Google Cloud Platform
 
 The block producers will be configured to automatically failover
-between themselves, crossing cloud boundaries. If necessary, we
-could support additional clouds.
+between themselves, crossing cloud boundaries. Eventually, we'll
+support additional clouds, decentralizing the system further.
 
 ## Components
 
@@ -32,7 +32,7 @@ producing nodes.
 
 Each datacenter will feature a high availability IPSec VPN connection
 (AWS Managed VPN, etc.) to each of the other clouds using the native
-VPN solution for each cloud.
+managed VPN solution for each cloud.
 
 ## Servers
 
