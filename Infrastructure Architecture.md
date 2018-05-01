@@ -1,12 +1,19 @@
-This document describes the architecture of the cloud infrastructure
-that will run Active EOS's block producers.
+This document describes the cloud infrastructure that will run Active
+EOS's block producers.
 
 ## Clouds
+
+Active EOS will run node producers across multiple clouds. This
+decentralizes the system with respect to cloud providers.
 
 We will run two block producers on each of two different public
 clouds:
 - Amazon Web Services
 - Google Cloud Platform
+
+The servers will run out of cloud regions based out of Oregon,
+US. Within each region, we'll be running node producers in distinct
+availability zones.
 
 The block producers will be configured to automatically failover
 between themselves, crossing cloud boundaries. Eventually, we'll
@@ -15,24 +22,31 @@ support additional clouds, decentralizing the system further.
 ## Components
 
 We'll be utilizing off the shelf open-source and cloud tools to build
-out the infrastructure.
+out this system.
 
 ### Kubernetes
 
-We will host all of our software on Kubernetes clusters running on
-each cloud. This facilitates deployment and maintenance since
-Kubernetes standardizes these tasks between clouds.
+Kubernetes is container orchestration system used to manage Linux
+containers across a fleet of servers.
 
-### etcd
+We will host all of our software on Kubernetes clusters running in
+each cloud datacenter. This facilitates deployment and maintenance
+since Kubernetes standardizes these tasks.
 
-etcd will be used to implement cross-datacenter failover for the block
-producing nodes.
+### Etcd
+
+Etcd is a consistent key/value database. We will be running a cluster
+of Etcd nodes that spans all of the cloud datacenters that we
+support. Etcd will be used to implement block producer
+cross-cloud failover.
 
 ### IPsec VPNs
 
+A VPN is necessary to build an etcd cluster that spans all of our
+cloud datacenters.
+
 Each datacenter will feature a high availability IPSec VPN connection
-(AWS Managed VPN, etc.) to each of the other clouds using the native
-managed VPN solution for each cloud.
+(AWS Managed VPN, etc.) to each of the other clouds.
 
 ## Servers
 
@@ -58,8 +72,8 @@ enable many years of scalibility:
 ## Custom software
 
 Some custom software will be necessary in order to build out this
-infrastructure. All of this software will be open-sourced and made
-available to the community.
+system. All of this software will be open-sourced and made available
+to the community.
 
 ### EOS Helm Chart for Kubernetes
 
