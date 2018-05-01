@@ -86,7 +86,7 @@ to the community.
 This will enable easy block producer deployment and lifecycle
 management on Kubernetes.
 
-### EOS process monitor
+### Block Producer process monitor
 
 This is an application that will monitor the block producer process
 and enable failover with etcd.
