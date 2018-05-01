@@ -20,7 +20,7 @@ availability zones.
 The block producers will be configured to automatically failover
 between themselves, crossing cloud boundaries. Thus, if one of our
 block producers fails, a standby block producer (perhaps in a
-different datacenter) will be activated to take its place.
+different cloud datacenter) will be activated to take its place.
 
 ## Components
 
@@ -32,7 +32,7 @@ out this system.
 Kubernetes is container orchestration system used to manage Linux
 containers across a fleet of servers.
 
-We will host all of our software on Kubernetes clusters running in
+We will host our block producers on Kubernetes clusters running in
 each cloud datacenter. This facilitates deployment and maintenance
 since Kubernetes standardizes these tasks between different clouds.
 
@@ -40,9 +40,9 @@ since Kubernetes standardizes these tasks between different clouds.
 
 Etcd is a consistent key/value database.
 
-Etcd will be used to implement block producer cross-cloud failover. We
-will be running a cluster of Etcd nodes that spans all of our cloud
-datacenters.
+Etcd will be used to implement block producer cross-cloud failover. As
+such, we will be running a cluster of Etcd nodes that spans all of our
+cloud datacenters.
 
 ### IPsec VPNs
 
@@ -58,7 +58,7 @@ We will initially provision servers depending on the early needs of
 the network. Afterward, we will continuously monitor the EOS network
 to scale our servers to cope with rising EOS network demands. Quick
 server upgrades with minimal downtime are supported by this system by
-harnessing the failover mechanisms.
+harnessing the built-in failover mechanisms.
 
 Each of our chosen cloud providers provide server instance types that
 should enable many years of scalibility:
